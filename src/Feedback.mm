@@ -135,7 +135,7 @@ const int kMaxSubsteps = 15;
 
 // With Limit Pre-Roll on, jumping to a frame replays no more than this many frames, so older trail is
 // missing until playback passes through it. Playing forward carries the whole trail along in one
-// image, so this doesn't shorten it. By default, Alpha Max 0.98 has all but faded out by the limit.
+// image, so this doesn't shorten it. By default, Alpha Max 0.95 has all but faded out by the limit.
 const int kDefaultPreRollLimit = 300;
 const int kLongestPreRollLimit = 100000;
 
@@ -1037,7 +1037,7 @@ PF_Err ParamsSetup(PF_InData* in_data, PF_OutData* out_data)
     slider("Opacity", 0, 1, 0, 1, 1, 3, PARAM_OPACITY);
 
     topic("Alpha", PARAM_ALPHA_START);
-    slider("Alpha Max", 0, 1, 0, 1, 0.85, 3, PARAM_ALPHA_MAX);
+    slider("Alpha Max", 0, 1, 0, 1, 0.95, 3, PARAM_ALPHA_MAX);
     slider("Alpha Min", 0, 1, 0, 1, 0, 3, PARAM_ALPHA_MIN);
     layerControl("Alpha Mask Layer", PARAM_ALPHA_MASK);
     endTopic(PARAM_ALPHA_END);
