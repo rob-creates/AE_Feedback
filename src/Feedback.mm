@@ -2667,7 +2667,7 @@ PF_Err PreRender(PF_InData* in_data, PF_OutData* out_data, PF_PreRenderExtra* ex
             place(*data->between);
 
         Log("prerender frame=%d window=%d samples=%d read=%d resume=%d checkouts=%d canvas=%dx%d at %d,%d layer=%dx%d "
-            "downsample=%.2f ms=%.2f time=%d step=%d scale=%u first=%d adjust=%d last=%d every=%d share=%.3f expressions=%d",
+            "downsample=%.2f ms=%.2f time=%d step=%d scale=%u first=%d adjust=%d last=%d every=%d share=%.3f expressions=%d opacity=%.3f",
             step > 0 ? now / step : 0,
             int(walk.window.size()) - 1,
             data->samplesPerStep,
@@ -2690,7 +2690,8 @@ PF_Err PreRender(PF_InData* in_data, PF_OutData* out_data, PF_PreRenderExtra* ex
             grid.last,
             grid.step,
             grid.share,
-            expressions.count());
+            expressions.count(),
+            data->opacity);
     }
 
     if (!err)
@@ -3302,7 +3303,7 @@ PF_Err RenderGPU(PF_InData* in_data, PF_OutData* out_data, PF_SmartRenderExtra* 
         extra->cb->checkin_layer_pixels(in_data->effect_ref, data->currentInputId);
     }
 
-    Log("frame=%d computed=%d samples=%d fetched=%d fetchMs=%.1f gpuMs=%.1f %dx%d out=%dx%d took=%.1fms err=%d maps=%d mapMs=%.1f shared=%d",
+    Log("frame=%d computed=%d samples=%d fetched=%d fetchMs=%.1f gpuMs=%.1f %dx%d out=%dx%d took=%.1fms err=%d maps=%d mapMs=%.1f shared=%d opacity=%.3f",
         step > 0 ? in_data->current_time / step : 0,
         framesComputed,
         data->samplesPerStep,
@@ -3317,7 +3318,8 @@ PF_Err RenderGPU(PF_InData* in_data, PF_OutData* out_data, PF_SmartRenderExtra* 
         err,
         render.mapsFetched,
         render.mapMs,
-        render.shared);
+        render.shared,
+        data->opacity);
     return err;
 }
 
